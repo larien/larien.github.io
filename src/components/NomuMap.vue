@@ -56,6 +56,7 @@ export default {
 .nomu-map {
   position: fixed;
   inset: 0;
+  top: var(--bar-h, 0px);
   z-index: 0;
   background: var(--bg);
 }

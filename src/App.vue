@@ -3,7 +3,7 @@
     <div class="veil" :class="{ hidden: exploring }" aria-hidden="true"></div>
 
     <div class="overlay">
-      <header class="glass bar">
+      <header ref="bar" class="glass bar">
         <a href="https://larien.dev" class="logo" :aria-label="t.home">
           <svg width="36" height="36" viewBox="0 0 962 962" fill="currentColor" aria-hidden="true" focusable="false">
             <rect width="173.48" height="962" />
@@ -213,8 +213,16 @@ export default {
     this.mqReduced.addEventListener("change", this.onReduced);
     document.addEventListener("keydown", this.onKey);
     document.addEventListener("click", this.onDocClick);
+    // The map starts below the header, so track the header's height.
+    const setBarH = () => this.$el.style.setProperty("--bar-h", `${this.$refs.bar.offsetHeight}px`);
+    setBarH();
+    if ("ResizeObserver" in window) {
+      this.barObserver = new ResizeObserver(setBarH);
+      this.barObserver.observe(this.$refs.bar);
+    }
   },
   beforeDestroy() {
+    if (this.barObserver) this.barObserver.disconnect();
     this.mqMobile.removeEventListener("change", this.onMobile);
     this.mqReduced.removeEventListener("change", this.onReduced);
     document.removeEventListener("keydown", this.onKey);
@@ -286,6 +294,7 @@ export default {
 .veil {
   position: fixed;
   inset: 0;
+  top: var(--bar-h, 0px);
   z-index: 1;
   pointer-events: none;
   /* Dims the whole map behind the intro, a little more under the panel. */
