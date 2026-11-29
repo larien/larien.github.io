@@ -95,6 +95,11 @@
               <span class="card-desc">{{ t.blog }}</span>
               <span class="card-cta">{{ t.blogCta }}</span>
             </a>
+            <a :href="links.learnGo" class="card">
+              <span class="card-name">aprenda-go/</span>
+              <span class="card-desc">{{ t.goDesc }}</span>
+              <span class="card-cta">{{ t.goCta }}</span>
+            </a>
             <a :href="links.linkedin" class="card">
               <span class="card-name">linkedin/</span>
               <span class="card-desc">{{ t.li }}</span>
@@ -455,7 +460,7 @@ export default {
   padding: clamp(12px, 3vh, 48px) clamp(16px, 5vw, 72px);
 }
 .panel {
-  flex: 0 1 720px;
+  flex: 0 1 860px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -497,7 +502,7 @@ export default {
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 .card {
@@ -606,6 +611,11 @@ export default {
   letter-spacing: 0.08em;
 }
 
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 720px) {
   .navlinks {
     display: none;
