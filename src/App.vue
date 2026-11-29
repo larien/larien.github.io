@@ -627,7 +627,7 @@ export default {
   .main {
     align-items: flex-start;
     padding-top: 12px;
-    padding-bottom: 8px;
+    padding-bottom: 0;
   }
   .panel {
     flex-basis: 100%;
@@ -653,8 +653,20 @@ export default {
     grid-column: 2;
     grid-row: 1;
   }
+  /* Same edges as the panel and footer, sitting right above the footer row. */
+  .journey {
+    flex: 1 1 100%;
+    max-width: none;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+  .journey-title {
+    font-size: 15px;
+  }
   .foot {
     gap: 8px;
+    padding-top: 8px;
   }
   .panel {
     gap: 12px;
@@ -682,7 +694,7 @@ export default {
 }
 /* Short phones (e.g. 360×640): drop card blurbs so the page still fits. */
 @media (max-width: 720px) and (max-height: 720px) {
-  .card-desc {
+  .card .card-desc {
     display: none;
   }
   .card {
