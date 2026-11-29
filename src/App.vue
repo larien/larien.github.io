@@ -102,6 +102,11 @@
             </a>
           </div>
         </section>
+        <a v-else :href="links.nomu" class="glass journey">
+          <span class="journey-title">{{ t.make }}</span>
+          <span class="card-desc">{{ t.makeSub }}</span>
+          <span class="card-cta">{{ t.makeCta }}</span>
+        </a>
       </main>
 
       <footer class="foot">
@@ -278,7 +283,8 @@ export default {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--veil) 0%, transparent 55%);
+  /* Dims the whole map behind the intro, a little more under the panel. */
+  background: linear-gradient(90deg, var(--veil) 0%, transparent 60%), var(--veil);
   transition: opacity 0.3s;
 }
 .veil.hidden {
@@ -505,6 +511,36 @@ export default {
 .card:hover {
   text-decoration: none;
   border-color: var(--accent);
+}
+.journey {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 340px;
+  padding: 18px;
+  border-color: var(--accent);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  animation: journey-in 0.3s ease both;
+}
+.journey:hover {
+  text-decoration: none;
+}
+.journey:hover .card-cta {
+  color: var(--accentHover);
+}
+.journey-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--fg);
+}
+@keyframes journey-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey { animation: none; }
 }
 .card.featured {
   border-color: var(--accent);
