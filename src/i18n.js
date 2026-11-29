@@ -3,7 +3,7 @@ export const LINKS = {
   linkedin: "https://linkedin.larien.dev",
   blog: "https://blog.larien.dev",
   nomu: "https://nomu.land",
-  shareMap: "https://share.nomu.land/maps/larien",
+  shareMap: "https://maps.nomu.land/jurnxe9a?view=map",
 };
 
 const LI = LINKS.linkedin;
