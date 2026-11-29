@@ -95,6 +95,11 @@
               <span class="card-desc">{{ t.blog }}</span>
               <span class="card-cta">{{ t.blogCta }}</span>
             </a>
+            <a :href="links.learnGo" class="card">
+              <span class="card-name">aprenda-go/</span>
+              <span class="card-desc">{{ t.goDesc }}</span>
+              <span class="card-cta">{{ t.goCta }}</span>
+            </a>
             <a :href="links.linkedin" class="card">
               <span class="card-name">linkedin/</span>
               <span class="card-desc">{{ t.li }}</span>
@@ -102,6 +107,11 @@
             </a>
           </div>
         </section>
+        <a v-else :href="links.nomu" class="glass journey">
+          <span class="journey-title">{{ t.make }}</span>
+          <span class="card-desc">{{ t.makeSub }}</span>
+          <span class="card-cta">{{ t.makeCta }}</span>
+        </a>
       </main>
 
       <footer class="foot">
@@ -119,7 +129,7 @@
       </footer>
     </div>
 
-    <NomuMap :interactive="!mobile || exploring" :label="t.map" />
+    <NomuMap ref="map" :interactive="!mobile || exploring" :label="t.map" />
   </div>
 </template>
 
@@ -188,6 +198,10 @@ export default {
     lang: { handler: "applyLang", immediate: true },
     theme: "applyRootClasses",
     accent: "applyRootClasses",
+    exploring(now, before) {
+      // Back to the intro: return the map to its default zoom.
+      if (before && !now && this.$refs.map) this.$refs.map.reset();
+    },
   },
   mounted() {
     this.applyRootClasses();
@@ -274,7 +288,8 @@ export default {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--veil) 0%, transparent 55%);
+  /* Dims the whole map behind the intro, a little more under the panel. */
+  background: linear-gradient(90deg, var(--veil) 0%, transparent 60%), var(--veil);
   transition: opacity 0.3s;
 }
 .veil.hidden {
@@ -445,7 +460,7 @@ export default {
   padding: clamp(12px, 3vh, 48px) clamp(16px, 5vw, 72px);
 }
 .panel {
-  flex: 0 1 720px;
+  flex: 0 1 860px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -487,7 +502,7 @@ export default {
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 .card {
@@ -501,6 +516,36 @@ export default {
 .card:hover {
   text-decoration: none;
   border-color: var(--accent);
+}
+.journey {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 340px;
+  padding: 18px;
+  border-color: var(--accent);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  animation: journey-in 0.3s ease both;
+}
+.journey:hover {
+  text-decoration: none;
+}
+.journey:hover .card-cta {
+  color: var(--accentHover);
+}
+.journey-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--fg);
+}
+@keyframes journey-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey { animation: none; }
 }
 .card.featured {
   border-color: var(--accent);
@@ -566,6 +611,11 @@ export default {
   letter-spacing: 0.08em;
 }
 
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 720px) {
   .navlinks {
     display: none;
@@ -587,7 +637,7 @@ export default {
   .main {
     align-items: flex-start;
     padding-top: 12px;
-    padding-bottom: 8px;
+    padding-bottom: 0;
   }
   .panel {
     flex-basis: 100%;
@@ -613,8 +663,20 @@ export default {
     grid-column: 2;
     grid-row: 1;
   }
+  /* Same edges as the panel and footer, sitting right above the footer row. */
+  .journey {
+    flex: 1 1 100%;
+    max-width: none;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+  .journey-title {
+    font-size: 15px;
+  }
   .foot {
     gap: 8px;
+    padding-top: 8px;
   }
   .panel {
     gap: 12px;
@@ -642,7 +704,7 @@ export default {
 }
 /* Short phones (e.g. 360×640): drop card blurbs so the page still fits. */
 @media (max-width: 720px) and (max-height: 720px) {
-  .card-desc {
+  .card .card-desc {
     display: none;
   }
   .card {
