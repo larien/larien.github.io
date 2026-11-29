@@ -119,7 +119,7 @@
       </footer>
     </div>
 
-    <NomuMap :interactive="!mobile || exploring" :label="t.map" />
+    <NomuMap ref="map" :interactive="!mobile || exploring" :label="t.map" />
   </div>
 </template>
 
@@ -188,6 +188,10 @@ export default {
     lang: { handler: "applyLang", immediate: true },
     theme: "applyRootClasses",
     accent: "applyRootClasses",
+    exploring(now, before) {
+      // Back to the intro: return the map to its default zoom.
+      if (before && !now && this.$refs.map) this.$refs.map.reset();
+    },
   },
   mounted() {
     this.applyRootClasses();

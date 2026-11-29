@@ -12,6 +12,7 @@
 
     <!-- Nomu map. maps.nomu.land must allow larien.dev in frame-ancestors. -->
     <iframe
+      :key="view"
       class="embed"
       :src="src"
       :title="label"
@@ -37,7 +38,16 @@ export default {
     return {
       src: LINKS.shareMap,
       loaded: false,
+      view: 0,
     };
+  },
+  methods: {
+    // The map is cross-origin, so its zoom can't be set from here. Reloading
+    // the iframe brings it back to the share link's default view.
+    reset() {
+      this.loaded = false;
+      this.view += 1;
+    },
   },
 };
 </script>
