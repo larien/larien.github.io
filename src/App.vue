@@ -539,10 +539,13 @@ export default {
   gap: 8px;
   padding: 0 16px;
   color: var(--fg);
-  border-color: var(--line);
+  /* Solid surface: the map (or a blocked frame) behind it can be any colour. */
+  background: var(--panel);
+  border-color: var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .explore:hover {
-  border-color: var(--border);
+  border-color: var(--accent);
 }
 .chip {
   display: inline-flex;
