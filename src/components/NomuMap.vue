@@ -1,18 +1,7 @@
 <template>
   <div class="nomu-map" :class="{ locked: !interactive }">
-    <!-- Nomu share map, used as soon as the share page is published. -->
-    <iframe
-      v-if="live"
-      class="embed"
-      :src="src"
-      :title="label"
-      loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"
-      :tabindex="interactive ? 0 : -1"
-    ></iframe>
-
-    <!-- Until then (share page 404s): a plain dotted background. -->
-    <svg v-else class="grid" aria-hidden="true" focusable="false">
+    <!-- Dotted background, visible until the Nomu map has loaded on top. -->
+    <svg class="grid" aria-hidden="true" focusable="false">
       <defs>
         <pattern id="nomu-dots" width="14" height="14" patternUnits="userSpaceOnUse">
           <circle class="gdot" cx="7" cy="7" r="1.3" />
@@ -20,6 +9,18 @@
       </defs>
       <rect width="100%" height="100%" fill="url(#nomu-dots)" />
     </svg>
+
+    <!-- Nomu map. maps.nomu.land must allow larien.dev in frame-ancestors. -->
+    <iframe
+      class="embed"
+      :src="src"
+      :title="label"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      :class="{ loaded }"
+      :tabindex="interactive ? 0 : -1"
+      @load="loaded = true"
+    ></iframe>
   </div>
 </template>
 
@@ -34,20 +35,9 @@ export default {
   },
   data() {
     return {
-      live: false,
       src: LINKS.shareMap,
+      loaded: false,
     };
-  },
-  async mounted() {
-    // share.nomu.land answers with Access-Control-Allow-Origin: *, so the
-    // status is readable. Switch to the embed only once the page exists.
-    try {
-      const res = await fetch(LINKS.shareMap, { method: "GET", mode: "cors", cache: "no-store" });
-      this.live = res.ok;
-    } catch (e) {
-      this.live = false;
-    }
-    this.$emit("status", this.live);
   },
 };
 </script>
@@ -62,16 +52,21 @@ export default {
 .nomu-map.locked {
   pointer-events: none;
 }
-.embed {
+.embed,
+.grid {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
 }
-.grid {
-  display: block;
-  width: 100%;
-  height: 100%;
+.embed {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.embed.loaded {
+  opacity: 1;
 }
 .gdot {
   fill: var(--grid);

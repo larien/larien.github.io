@@ -14,7 +14,7 @@ public/CNAME               custom domain, copied into dist by the build
 src/App.vue                header, panel, cards, footer, theme/language/accent state
 src/i18n.js                all copy in EN / BR / ES, links
 src/components/TypeLine.vue  typewriter (65ms/char, ~2s hold, reduced-motion aware)
-src/components/NomuMap.vue   background: share.nomu.land/maps/larien embed, dotted fallback while it 404s
+src/components/NomuMap.vue   background: maps.nomu.land/jurnxe9a embed over a dotted background
 src/assets/data/posts.json   trip list (source data)
 ```
 
