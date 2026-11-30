@@ -4,7 +4,7 @@ export const LINKS = {
   blog: "https://blog.larien.dev",
   learnGo: "https://go.larien.dev",
   nomu: "https://nomu.land",
-  shareMap: "https://maps.nomu.land/jurnxe9a?view=map",
+  shareMap: "https://maps.nomu.land/jurnxe9a?view=map&details=0",
 };
 
 const LI = LINKS.linkedin;
