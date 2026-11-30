@@ -214,7 +214,7 @@ export default {
     document.addEventListener("keydown", this.onKey);
     document.addEventListener("click", this.onDocClick);
     // The map starts below the header, so track the header's height.
-    const setBarH = () => this.$el.style.setProperty("--bar-h", `${this.$refs.bar.offsetHeight}px`);
+    const setBarH = () => document.documentElement.style.setProperty("--bar-h", `${this.$refs.bar.offsetHeight}px`);
     setBarH();
     if ("ResizeObserver" in window) {
       this.barObserver = new ResizeObserver(setBarH);

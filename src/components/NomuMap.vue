@@ -1,5 +1,5 @@
 <template>
-  <div class="nomu-map" :class="{ locked: !interactive }">
+  <div class="nomu-map">
     <!-- Dotted background, visible until the Nomu map has loaded on top. -->
     <svg class="grid" aria-hidden="true" focusable="false">
       <defs>
@@ -10,18 +10,8 @@
       <rect width="100%" height="100%" fill="url(#nomu-dots)" />
     </svg>
 
-    <!-- Nomu map. maps.nomu.land must allow larien.dev in frame-ancestors. -->
-    <iframe
-      :key="view"
-      class="embed"
-      :src="src"
-      :title="label"
-      loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"
-      :class="{ loaded }"
-      :tabindex="interactive ? 0 : -1"
-      @load="loaded = true"
-    ></iframe>
+    <!-- The Nomu map iframe itself is in public/index.html (#nomu-map), so it
+         starts loading with the page. This component drives it. -->
   </div>
 </template>
 
@@ -34,19 +24,31 @@ export default {
     interactive: { type: Boolean, default: true },
     label: { type: String, default: "" },
   },
-  data() {
-    return {
-      src: LINKS.shareMap,
-      loaded: false,
-      view: 0,
-    };
+  watch: {
+    interactive: "sync",
+    label: "sync",
+  },
+  mounted() {
+    this.sync();
   },
   methods: {
+    frame() {
+      return document.getElementById("nomu-map");
+    },
+    sync() {
+      const f = this.frame();
+      if (!f) return;
+      f.classList.toggle("locked", !this.interactive);
+      f.tabIndex = this.interactive ? 0 : -1;
+      if (this.label) f.title = this.label;
+    },
     // The map is cross-origin, so its zoom can't be set from here. Reloading
     // the iframe brings it back to the share link's default view.
     reset() {
-      this.loaded = false;
-      this.view += 1;
+      const f = this.frame();
+      if (!f) return;
+      f.classList.remove("loaded");
+      f.src = LINKS.shareMap;
     },
   },
 };
@@ -60,24 +62,12 @@ export default {
   z-index: 0;
   background: var(--bg);
 }
-.nomu-map.locked {
-  pointer-events: none;
-}
-.embed,
 .grid {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
   display: block;
-}
-.embed {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.embed.loaded {
-  opacity: 1;
 }
 .gdot {
   fill: var(--grid);
