@@ -16,7 +16,6 @@
 </template>
 
 <script>
-import { LINKS } from "@/i18n";
 
 export default {
   name: "NomuMap",
@@ -41,14 +40,6 @@ export default {
       f.classList.toggle("locked", !this.interactive);
       f.tabIndex = this.interactive ? 0 : -1;
       if (this.label) f.title = this.label;
-    },
-    // The map is cross-origin, so its zoom can't be set from here. Reloading
-    // the iframe brings it back to the share link's default view.
-    reset() {
-      const f = this.frame();
-      if (!f) return;
-      f.classList.remove("loaded");
-      f.src = LINKS.shareMap;
     },
   },
 };
