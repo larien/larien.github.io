@@ -129,7 +129,7 @@
       </footer>
     </div>
 
-    <NomuMap ref="map" :interactive="!mobile || exploring" :label="t.map" />
+    <NomuMap ref="map" :interactive="exploring" :label="t.map" />
   </div>
 </template>
 
