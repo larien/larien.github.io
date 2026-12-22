@@ -16,7 +16,6 @@
         </a>
         <div class="hdr-ctl">
           <nav class="navlinks">
-            <a :href="links.nomu">./nomu</a>
             <a :href="links.blog">./blog</a>
             <a :href="links.linkedin">./linkedin</a>
           </nav>
@@ -83,6 +82,11 @@
           <h1 class="hello">{{ t.hello }}<span class="accent">Lauren</span>,</h1>
           <TypeLine class="typeline" :phrases="t.S" :reduced="reduced" />
           <p class="based">{{ t.based }}</p>
+          <!-- Phones have no room for the header links, so they show here instead. -->
+          <nav class="panel-links">
+            <a :href="links.blog">./blog</a>
+            <a :href="links.linkedin">./linkedin</a>
+          </nav>
           <div class="ls"><span class="prompt">~/larien.dev $</span> ls projects/</div>
           <div class="cards">
             <a :href="links.nomu" class="card featured">
@@ -90,20 +94,15 @@
               <span class="card-desc">{{ t.nomu }}</span>
               <span class="card-cta">iOS + Android →</span>
             </a>
-            <a :href="links.blog" class="card">
-              <span class="card-name">blog/</span>
-              <span class="card-desc">{{ t.blog }}</span>
-              <span class="card-cta">{{ t.blogCta }}</span>
+            <a :href="learnUrl" class="card">
+              <span class="card-name">learn/</span>
+              <span class="card-desc">{{ t.learn }}</span>
+              <span class="card-cta">{{ t.learnCta }}</span>
             </a>
             <a :href="links.learnGo" class="card">
               <span class="card-name">aprenda-go/</span>
               <span class="card-desc">{{ t.goDesc }}</span>
               <span class="card-cta">{{ t.goCta }}</span>
-            </a>
-            <a :href="links.linkedin" class="card">
-              <span class="card-name">linkedin/</span>
-              <span class="card-desc">{{ t.li }}</span>
-              <span class="card-cta">{{ t.liCta }}</span>
             </a>
           </div>
         </section>
@@ -192,6 +191,10 @@ export default {
   computed: {
     t() {
       return T[this.lang];
+    },
+    // Choices aren't shared between subdomains, so the language goes in the link. The lessons have no Spanish yet.
+    learnUrl() {
+      return `${LINKS.learn}/?lang=${this.lang === "pt" ? "pt" : "en"}`;
     },
   },
   watch: {
@@ -502,12 +505,15 @@ export default {
   margin: 0;
   color: var(--muted);
 }
+.panel-links {
+  display: none;
+}
 .ls {
   margin-top: clamp(0px, 1.5vh, 24px);
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .card {
@@ -616,14 +622,20 @@ export default {
   letter-spacing: 0.08em;
 }
 
-@media (max-width: 1000px) {
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 720px) {
   .navlinks {
     display: none;
+  }
+  .panel-links {
+    display: flex;
+    margin: -8px 0;
+    gap: 24px;
+    font-size: 14px;
+  }
+  .panel-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .langgrp {
     border-left: 0;
