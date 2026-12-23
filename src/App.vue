@@ -192,9 +192,9 @@ export default {
     t() {
       return T[this.lang];
     },
-    // Choices aren't shared between subdomains, so the language goes in the link. The lessons have no Spanish yet.
+    // Choices aren't shared between subdomains, so the language goes in the link.
     learnUrl() {
-      return `${LINKS.learn}/?lang=${this.lang === "pt" ? "pt" : "en"}`;
+      return `${LINKS.learn}/?lang=${LANGS.find((l) => l.key === this.lang).url}`;
     },
   },
   watch: {
@@ -231,6 +231,9 @@ export default {
     setLang(k) {
       this.lang = k;
       store.set("lang", k);
+      const url = new URL(location.href);
+      url.searchParams.set("lang", LANGS.find((l) => l.key === k).url);
+      history.replaceState(null, "", url);
     },
     toggleTheme() {
       this.theme = this.theme === "dark" ? "light" : "dark";

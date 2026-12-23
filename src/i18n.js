@@ -12,10 +12,11 @@ const LI = LINKS.linkedin;
 const NOMU = LINKS.nomu;
 const BLOG = LINKS.blog;
 
+// `key` is the language of the text. `url` is what goes in ?lang=, here and in links to learn.larien.dev.
 export const LANGS = [
-  { key: "en", label: "EN", htmlLang: "en" },
-  { key: "pt", label: "BR", htmlLang: "pt-BR" },
-  { key: "es", label: "ES", htmlLang: "es" },
+  { key: "en", label: "EN", htmlLang: "en", url: "en" },
+  { key: "pt", label: "BR", htmlLang: "pt-BR", url: "br" },
+  { key: "es", label: "ES", htmlLang: "es", url: "es" },
 ];
 
 export const ACCENTS = ["blue", "indigo", "teal", "coral", "violet", "amber"];

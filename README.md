@@ -18,7 +18,7 @@ src/components/NomuMap.vue   background: maps.nomu.land/jurnxe9a embed over a do
 src/assets/data/posts.json   trip list (source data)
 ```
 
-Visitor choices (theme, language, accent) are stored in `localStorage` under `larien.*`.
+Visitor choices (theme, language, accent) are stored in `localStorage` under `larien.*`. `?lang=en`, `br` or `es` in the address picks the language and wins over the stored one.
 
 ## Commands
 

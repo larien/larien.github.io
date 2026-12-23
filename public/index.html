@@ -31,7 +31,7 @@
 
   <script>
     // Resolve theme / accent / language before first paint (no flash).
-    // Stored choice wins; otherwise system theme + navigator.language.
+    // ?lang=en|br|es wins, then the stored choice; otherwise system theme + navigator.language.
     (function () {
       var d = document.documentElement;
       function get(k) { try { return localStorage.getItem('larien.' + k); } catch (e) { return null; } }
@@ -41,7 +41,8 @@
       }
       var ac = get('accent');
       if (['blue', 'indigo', 'teal', 'coral', 'violet', 'amber'].indexOf(ac) < 0) ac = 'blue';
-      var lg = get('lang');
+      var lg = new URLSearchParams(location.search).get('lang') || get('lang');
+      if (lg === 'br') lg = 'pt'; // the text is keyed by language, the address by the button's label
       if (['en', 'pt', 'es'].indexOf(lg) < 0) {
         var nl = (navigator.language || 'en').toLowerCase();
         lg = nl.indexOf('pt') === 0 ? 'pt' : nl.indexOf('es') === 0 ? 'es' : 'en';
