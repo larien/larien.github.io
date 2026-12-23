@@ -178,6 +178,7 @@ export default {
     return {
       ...initial(),
       pickerOpen: false,
+      picked: ACCENTS.includes(store.get("accent")),
       exploring: false,
       mobile: mq("(max-width: 720px)").matches,
       reduced: mq("(prefers-reduced-motion: reduce)").matches,
@@ -192,9 +193,10 @@ export default {
     t() {
       return T[this.lang];
     },
-    // Choices aren't shared between subdomains, so the language goes in the link.
+    // Choices aren't shared between subdomains, so the language and a picked accent go in the link.
     learnUrl() {
-      return `${LINKS.learn}/?lang=${LANGS.find((l) => l.key === this.lang).url}`;
+      const accent = this.picked ? `&accent=${this.accent}` : "";
+      return `${LINKS.learn}/?lang=${LANGS.find((l) => l.key === this.lang).url}${accent}`;
     },
   },
   watch: {
@@ -241,6 +243,7 @@ export default {
     },
     pickAccent(k) {
       this.accent = k;
+      this.picked = true;
       store.set("accent", k);
       this.closePicker();
     },
