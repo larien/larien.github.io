@@ -40,8 +40,10 @@
         th = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
       // ?accent= comes from the other site. Keep it, then take it off the address, so shared links don't carry it.
-      var known = ['blue', 'indigo', 'teal', 'coral', 'violet', 'amber'];
+      var known = ['blue', 'indigo', 'teal', 'coral', 'pink', 'amber'];
       var u = new URL(location.href), ac = u.searchParams.get('accent');
+      if (ac === 'violet') ac = 'pink'; // pink took its place
+      if (get('accent') === 'violet') try { localStorage.setItem('larien.accent', 'pink'); } catch (e) { /* only for this page */ }
       if (ac !== null) {
         u.searchParams.delete('accent');
         history.replaceState(history.state, '', u);
@@ -92,13 +94,13 @@
     :root.dark.acc-indigo { --accent: #7B93FF; --accentHover: #AFBEFF; } :root.light.acc-indigo { --accent: #3A56D5; --accentHover: #2B41A8; }
     :root.dark.acc-teal   { --accent: #2DD4BF; --accentHover: #8BEADF; } :root.light.acc-teal   { --accent: #0F766E; --accentHover: #0B5A54; }
     :root.dark.acc-coral  { --accent: #FF7A6B; --accentHover: #FFB0A6; } :root.light.acc-coral  { --accent: #C2410C; --accentHover: #9A3412; }
-    :root.dark.acc-violet { --accent: #B794F6; --accentHover: #D6C2FA; } :root.light.acc-violet { --accent: #7C3AED; --accentHover: #5B21B6; }
+    :root.dark.acc-pink { --accent: #F472B6; --accentHover: #F9A8D4; } :root.light.acc-pink { --accent: #BE185D; --accentHover: #9D174D; }
     :root.dark.acc-amber  { --accent: #F5B83D; --accentHover: #F9D488; } :root.light.acc-amber  { --accent: #A15C07; --accentHover: #7A4505; }
     /* Swatch colors in the accent picker follow the current theme. */
     .sw-blue { --sw: #1DA1EB; } .sw-indigo { --sw: #7B93FF; } .sw-teal { --sw: #2DD4BF; }
-    .sw-coral { --sw: #FF7A6B; } .sw-violet { --sw: #B794F6; } .sw-amber { --sw: #F5B83D; }
+    .sw-coral { --sw: #FF7A6B; } .sw-pink { --sw: #F472B6; } .sw-amber { --sw: #F5B83D; }
     :root.light .sw-blue { --sw: #0B6FB5; } :root.light .sw-indigo { --sw: #3A56D5; } :root.light .sw-teal { --sw: #0F766E; }
-    :root.light .sw-coral { --sw: #C2410C; } :root.light .sw-violet { --sw: #7C3AED; } :root.light .sw-amber { --sw: #A15C07; }
+    :root.light .sw-coral { --sw: #C2410C; } :root.light .sw-pink { --sw: #BE185D; } :root.light .sw-amber { --sw: #A15C07; }
 
     html, body { margin: 0; background: var(--bg); color: var(--text); }
     body { font-family: 'JetBrains Mono', ui-monospace, monospace; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
