@@ -79,8 +79,8 @@
       <main class="main">
         <section v-if="!exploring" class="glass panel">
           <div><span class="prompt">~/larien.dev $</span> whoami</div>
-          <h1 class="hello">{{ t.hello }}<span class="accent">Lauren</span>,</h1>
-          <TypeLine class="typeline" :phrases="t.S" :reduced="reduced" />
+          <h1 class="hello">{{ t.hello }}<span class="accent">Lauren</span></h1>
+          <TypeLine class="typeline" :lead="t.and" :phrases="t.S" :reduced="reduced" />
           <p class="based">{{ t.based }}</p>
           <!-- Phones have no room for the header links, so they show here instead. -->
           <nav class="panel-links">
@@ -343,6 +343,8 @@ export default {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
+  /* The mark itself, not its 44px tap area, lines up with the cards below. */
+  margin-left: -4px;
   color: var(--accent);
   border-radius: 8px;
 }
@@ -352,6 +354,8 @@ export default {
   justify-content: flex-end;
   gap: 20px;
   margin-left: auto;
+  /* Same for the last icon: 18px inside a 44px tap area. */
+  margin-right: -13px;
 }
 .navlinks {
   display: flex;
@@ -467,8 +471,6 @@ export default {
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
   box-sizing: border-box;
   min-height: 0;
   padding: clamp(12px, 3vh, 48px) clamp(16px, 5vw, 72px);
@@ -589,13 +591,13 @@ export default {
 /* Footer */
 .foot {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   padding: clamp(10px, 2vh, 20px) clamp(16px, 5vw, 72px);
 }
 .explore {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -671,6 +673,7 @@ export default {
   }
   .cards {
     grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
     gap: 8px;
   }
   .card {
@@ -701,6 +704,7 @@ export default {
     font-size: 15px;
   }
   .foot {
+    flex-wrap: wrap;
     gap: 8px;
     padding-top: 8px;
   }
