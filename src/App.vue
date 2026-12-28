@@ -115,7 +115,7 @@
 
       <footer class="foot">
         <div class="glass chip legal">
-          <span>© 2026 Lauren Ferreira · @larienmf</span>
+          <span>© 2026 Lauren Ferreira · @larienmf&nbsp;· <span class="rights">{{ t.rights }}</span></span>
           <span class="ltda">LARIEN DEV LTDA</span>
         </div>
         <button type="button" class="ctl glass explore" :aria-pressed="String(exploring)" @click="exploring = !exploring">
@@ -627,6 +627,9 @@ export default {
 .ltda {
   letter-spacing: 0.08em;
 }
+.rights {
+  white-space: nowrap;
+}
 
 @media (max-width: 720px) {
   .navlinks {
@@ -716,6 +719,7 @@ export default {
   .legal {
     flex: 1 1 100%;
     justify-content: center;
+    text-align: center;
   }
   .chip {
     font-size: 11px;
